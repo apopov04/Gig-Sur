@@ -2,8 +2,8 @@
 
 # Gig Sur
 
-**Find the jobs worth applying to. Keep track of every one you send.** Fresh tech roles straight from company
-job boards, rated against your CV, with everything you need to apply in one place.
+**Find jobs that fit your CV and track your applications on your Mac.** Gig Sur checks company job boards
+and explains how each job matches your skills. You choose where to apply and send each application yourself.
 
 ## Download
 
@@ -17,8 +17,8 @@ job boards, rated against your CV, with everything you need to apply in one plac
 
 ## What can you do with it?
 
-- **See new roles first.** Gig Sur checks about 550 company job boards every few hours and lists the last
-  month's intern, new-grad and junior tech roles, linked straight to the employer rather than a reposted ad.
+- **Find new jobs.** Gig Sur checks about 550 company job boards every few hours. Browse postings from
+  the past month and open the ones you like directly on the employer's site.
 - **Know which ones fit.** Every job is rated from Terrible to Excellent against your CV, skills, experience,
   work authorization and language levels, with the reasons spelled out. Roles that need fluent Dutch when you
   speak B1 don't clutter the list.
@@ -30,14 +30,12 @@ job boards, rated against your CV, with everything you need to apply in one plac
 - **Never lose track.** Follow each application from applied to assessment, interview and offer. ChatGPT or
   Claude can read your application emails and update every status for you.
 
-### Made for one job search, easy to make yours
+### Customize your search
 
-Gig Sur is currently tuned to one person's search: entry-level technical roles in Spain, the Netherlands,
-Silicon Valley and New York, with CV slots for those three countries. Every one of those choices is a few lines
-of plain Swift, so an AI coding assistant (Claude Code, Codex, Cursor and the like) can adapt it to your own
-cities, roles, languages or CV setup in one conversation. Open the project and ask, for example, *"make this
-search Berlin and London for product design roles."* The [development guide](docs/DEVELOPMENT.md) shows where
-everything lives.
+The default search covers Spain, the Netherlands, Silicon Valley and New York. The roles, locations,
+languages and CV options reflect my own job search. You can change them in Swift or ask a coding
+assistant to edit the project for you. For example, try *“Search Berlin and London for product design
+jobs.”* The [development guide](docs/DEVELOPMENT.md) shows where to make those changes.
 
 ## How it works
 
@@ -51,7 +49,7 @@ everything lives.
 <table>
   <tr><th>Jobs</th><th>Applied</th></tr>
   <tr>
-    <td width="50%"><a href="docs/images/jobs.png"><img src="docs/images/jobs.png" alt="Gig Sur's Jobs page: intern roles rated Excellent, filtered by place, with the selected job's CV, cover letter, hiring team and fit on the right"></a></td>
+    <td width="50%"><a href="docs/images/jobs.png"><img src="docs/images/jobs.png" alt="Gig Sur's Jobs page: job listings rated Excellent, filtered by place, with the selected job's CV, cover letter, hiring team and fit on the right"></a></td>
     <td width="50%"><a href="docs/images/applied.png"><img src="docs/images/applied.png" alt="Gig Sur's Applied page: five applications with statuses from Applied to Interviewing, and the selected one's history on the right"></a></td>
   </tr>
 </table>
