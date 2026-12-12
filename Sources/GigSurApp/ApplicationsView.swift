@@ -76,7 +76,7 @@ struct ApplicationsView: View {
                 }
                 .width(min: 120, ideal: 130)
                 TableColumn("Updated", value: \.statusUpdatedAt) { a in
-                    Text("\(ago(a.statusUpdatedAt))\(a.updatedBy == "me" ? "" : " · \(a.updatedBy)")")
+                    Text("\(ago(a.statusUpdatedAt))\(["me", ""].contains(a.updatedBy) ? "" : " · \(a.updatedBy)")")
                         .font(.caption).foregroundStyle(.secondary)
                         .help("Last status change \(a.statusUpdatedAt.formatted()) by \(a.updatedBy)")
                 }
@@ -114,7 +114,7 @@ struct ApplicationsView: View {
                                        description: Text("Hit Apply on a prospect, or add one with +."))
             }
         }
-        .task { if ProcessInfo.processInfo.environment["GIGSUR_SNAPSHOT"] != nil { selection = rows.first?.id } }
+        .onAppear { if selection == nil { selection = rows.first?.id } }
         .sheet(isPresented: $showAdd) { AddApplicationSheet().environment(model) }
     }
 }
@@ -195,7 +195,7 @@ struct ApplicationInspector: View {
                             Image(systemName: s?.icon ?? "circle").foregroundStyle(s?.color ?? .secondary).frame(width: 16)
                             VStack(alignment: .leading) {
                                 Text("\(e.status.capitalized)\(e.note.isEmpty ? "" : " — \(e.note)")").font(.callout)
-                                Text("\(e.at.formatted(date: .abbreviated, time: .shortened)) · \(e.source)")
+                                Text(([e.at.formatted(date: .abbreviated, time: .shortened)] + [e.source].filter { !$0.isEmpty }).joined(separator: " · "))
                                     .font(.caption2).foregroundStyle(.secondary)
                             }
                         }

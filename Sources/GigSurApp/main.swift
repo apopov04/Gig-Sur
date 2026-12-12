@@ -51,7 +51,9 @@ struct GigSurApp: App {
 
 struct ContentView: View {
     @Environment(AppModel.self) private var model
-    @State private var selection: SidebarItem? = .fresh
+    // Debug: GIGSUR_PAGE=applications (etc.) opens on that page, for README screenshots.
+    @State private var selection: SidebarItem? =
+        SidebarItem(rawValue: ProcessInfo.processInfo.environment["GIGSUR_PAGE"] ?? "") ?? .fresh
 
     var body: some View {
         NavigationSplitView {
@@ -95,6 +97,9 @@ struct ContentView: View {
             }
         }
         .animation(.snappy, value: model.toast)
+        .onAppear {
+            if ProcessInfo.processInfo.environment["GIGSUR_PAGE"] != nil { NSApp.activate(ignoringOtherApps: true) }
+        }
         .task {
             // Debug: GIGSUR_SNAPSHOT=/some/dir writes a PNG of each screen, then quits.
             guard let dir = ProcessInfo.processInfo.environment["GIGSUR_SNAPSHOT"] else { return }
@@ -163,6 +168,7 @@ struct FetchFooter: View {
                     }
                     Text(model.lastFetch.map { "Updated \(ago($0)) ago" } ?? "Never fetched")
                         .font(.caption).foregroundStyle(.secondary)
+                        .lineLimit(1).minimumScaleFactor(0.85)
                         .help(model.lastSummary)
                     Spacer()
                 }

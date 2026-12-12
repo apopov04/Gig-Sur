@@ -1,148 +1,73 @@
-<p align="center"><img src="docs/icon.png" width="128" alt="Gig Sur icon: a green Big Sur ridge above Pacific waves"></p>
+<img src="docs/icon.png" width="80" alt="Gig Sur icon: a green Big Sur ridge above Pacific waves">
 
 # Gig Sur
 
-A native macOS app for finding entry-level tech jobs and keeping track of every application. It pulls fresh
-postings straight from about 550 company job boards, rates each one against your CVs and skills, and tracks
-what you applied to. It also ships a command-line tool, so AI assistants like Claude or ChatGPT can keep it up
-to date for you.
+**Find the jobs worth applying to. Keep track of every one you send.** Fresh tech roles straight from company
+job boards, rated against your CV, with everything you need to apply in one place.
 
-Everything stays on your Mac. There is no account, no server and no tracking.
+## Download
 
-## What it does
+| Your computer | Download v1.0.0 | Open the app |
+| --- | --- | --- |
+| Mac · Apple silicon or Intel · macOS 15+ | **[Download for Mac](https://github.com/apopov04/gig-sur/releases/download/v1.0.0/GigSur-1.0.0.zip)** | Extract the ZIP, move **Gig Sur.app** to Applications, then right-click it and choose **Open** the first time. |
 
-- **Finds jobs:** intern, new-grad, junior, forward-deployed, solutions/sales engineer and software roles. Sources:
-  - About 550 company job boards: Greenhouse, Ashby, Lever, Workday, SmartRecruiters, Teamtailor and others.
-  - The SimplifyJobs internship and new-grad lists.
-  - A few regional boards.
+**First time? [Follow the quick setup guide](docs/GETTING_STARTED.md).** No coding or developer tools needed.
 
-  Links go to the employer's own posting, and jobs that only appear on aggregators are labelled as such.
-- **Filters by place:** Spain, the Netherlands, Silicon Valley / Bay Area and New York, in English, Spanish and
-  Dutch postings.
-- **Rates the fit:** every job is rated Terrible to Excellent against your profile. The rating weighs:
-  - required years of experience and seniority;
-  - skill overlap with your CVs;
-  - languages, including the CEFR level a posting asks for compared with yours (A1–C2 or Native);
-  - visa, clearance and degree requirements.
+[All downloads and release notes](https://github.com/apopov04/gig-sur/releases/tag/v1.0.0)
 
-  The details panel shows the reasons.
-- **Picks your CV:** keep up to six CVs (full-time or internship × Spain, the Netherlands or the US). Each job
-  shows which CV to send, ready to drag into the upload form.
-- **Drafts cover letters:** keep one body paragraph per job type and write only a short opening for each job.
-  Gig Sur fills in the company and the hiring manager's name, then exports an A4 or US Letter PDF.
-- **Tracks the hiring team:** record the hiring manager and engineers on each team. Gig Sur opens LinkedIn,
-  Google and company-page searches for you and guesses work emails from the company's address pattern.
-- **Tracks applications:** statuses run from applied → assessment → interviewing → offer, or rejected, ghosted
-  and withdrawn. You can also set a limit on how many applications to send per company.
-- **Stores answers:** save answers to application questions you get asked again and again, then search and
-  copy them.
-- **Works with AI assistants:** [AGENTS.md](AGENTS.md) teaches an assistant how to use the `gigsur` CLI.
-  [docs/email-sweep-prompt.md](docs/email-sweep-prompt.md) is a ready-made prompt for ChatGPT that reads your
-  application emails and produces an import file. Gig Sur picks up `gigsur-applications*.json` from Downloads
-  on its own.
+## What can you do with it?
 
-## Install
+- **See new roles first.** Gig Sur checks about 550 company job boards every few hours and lists the last
+  month's intern, new-grad and junior tech roles, linked straight to the employer rather than a reposted ad.
+- **Know which ones fit.** Every job is rated from Terrible to Excellent against your CV, skills, experience,
+  work authorization and language levels, with the reasons spelled out. Roles that need fluent Dutch when you
+  speak B1 don't clutter the list.
+- **Send the right CV, with a cover letter.** Keep a CV for each country and job type, and Gig Sur shows the
+  one to send, ready to drag into the upload box. Cover letters reuse your own paragraphs, so you only write a
+  short opening.
+- **Reach the team that's hiring.** Note the hiring manager and engineers on the team, with their likely work
+  email, instead of a generic recruiter.
+- **Never lose track.** Follow each application from applied to assessment, interview and offer. ChatGPT or
+  Claude can read your application emails and update every status for you.
 
-Requires macOS 15 or later.
+### Made for one job search, easy to make yours
 
-### Download
+Gig Sur is currently tuned to one person's search: entry-level technical roles in Spain, the Netherlands,
+Silicon Valley and New York, with CV slots for those three countries. Every one of those choices is a few lines
+of plain Swift, so an AI coding assistant (Claude Code, Codex, Cursor and the like) can adapt it to your own
+cities, roles, languages or CV setup in one conversation. Open the project and ask, for example, *"make this
+search Berlin and London for product design roles."* The [development guide](docs/DEVELOPMENT.md) shows where
+everything lives.
 
-1. Download `GigSur-<version>.zip` from [Releases](../../releases), unzip it and move **Gig Sur.app** to
-   Applications.
-2. The app is not notarized by Apple, so the first time you open it, right-click it and choose **Open**.
-   Alternatively, run:
-   ```bash
-   xattr -dr com.apple.quarantine "/Applications/Gig Sur.app"
-   ```
-3. Optional: put the `gigsur` command in `~/.local/bin` and fetch jobs every 3 hours in the background:
-   ```bash
-   "/Applications/Gig Sur.app/Contents/MacOS/gigsur" setup
-   ```
-   Without this, the app still fetches when you open it (if the last fetch is over 6 hours old) and when you
-   press ⌘R.
+## How it works
 
-### Build from source
+1. Open **Profile** and drop in your CVs. Check your skills, languages and where you can work. Skills found in
+   your CVs are suggested for you.
+2. Gig Sur fetches new jobs when you open it and every few hours. **Jobs** shows the best fits. Use the
+   chips at the top to pick a place.
+3. Select a job to see the CV to send, its cover letter, the people on the team and why it fits. Press
+   **Apply** to open the posting, then mark it as applied.
 
-Needs Swift 6 (Xcode 16 or later, or the Command Line Tools).
+<table>
+  <tr><th>Jobs</th><th>Applied</th></tr>
+  <tr>
+    <td width="50%"><a href="docs/images/jobs.png"><img src="docs/images/jobs.png" alt="Gig Sur's Jobs page: intern roles rated Excellent, filtered by place, with the selected job's CV, cover letter, hiring team and fit on the right"></a></td>
+    <td width="50%"><a href="docs/images/applied.png"><img src="docs/images/applied.png" alt="Gig Sur's Applied page: five applications with statuses from Applied to Interviewing, and the selected one's history on the right"></a></td>
+  </tr>
+</table>
 
-```bash
-git clone <this repo> && cd GigSur
-./install.sh
-```
+*Example data. Click either screenshot to enlarge.*
 
-`install.sh` builds the app into `~/Applications` and runs `gigsur setup`. Run
-`scripts/build-app.sh` if you only want `dist/Gig Sur.app`.
+★ saves a job for later and ✕ hides it. **Answers** keeps the replies you write for application forms
+("Why do you want to work here?"), so next time you search and copy instead of starting over.
 
-## Getting started
+Everything stays on your Mac: no account, no server, no tracking. The coastline in the sidebar rolls its waves
+while new jobs are coming in.
 
-1. Open **Profile**. Drop your CV PDFs into the grid, then check your skills, languages and levels, years of
-   experience and work authorization. Skills found in your CVs are suggested for you.
-2. Press ⌘R to fetch. **Jobs** lists the best fits from the last 30 days. Choose a place with the chips next to
-   the title.
-3. Select a job to see the CV to send, a cover letter, people on the hiring team and why it's rated the way it
-   is. ★ saves a job and ✕ hides it. **Apply** opens the posting.
-4. Mark a job as applied, then track its status in **Applied**.
+## Need a hand?
 
-## Command line
+[Setup and common questions](docs/GETTING_STARTED.md) · [Report a problem](https://github.com/apopov04/gig-sur/issues) · [Development guide](docs/DEVELOPMENT.md)
 
-```bash
-gigsur help                       # every command
-gigsur jobs --region spain --min-fit good
-gigsur apps                       # your applications
-gigsur app-set 12 interviewing --by me
-gigsur apps-import gigsur-applications.json --dry-run
-```
+Gig Sur only reads public job boards. It never applies, sends messages or contacts anyone for you.
 
-The app picks up CLI changes within about 3 seconds. See [AGENTS.md](AGENTS.md) for the full guide written
-for AI agents.
-
-## Your data
-
-Your data lives in `~/Library/Application Support/GigSur/`:
-
-| File | What |
-|---|---|
-| `gigsur.sqlite` | Jobs, applications, contacts, answers (plain SQLite) |
-| `config.json` | Your profile and filters |
-| `coverletters.json` | Your cover-letter paragraphs |
-| `CVs/`, `CoverLetters/` | Copies of your CVs and generated letters |
-| `sources.custom.json` | Job boards you add yourself (never overwritten) |
-
-To add a company, put an entry such as `{"type": "greenhouse", "slug": "<board>", "name": "Company"}` in
-`sources.custom.json`. Supported types:
-
-- `greenhouse`, `ashby`, `lever`, `smartrecruiters`, `workable`, `recruitee`, `personio`
-- `teamtailor` (with `url` = the jobs.rss feed)
-- `workday` (with `host`, `tenant` and `site`)
-
-Gig Sur only reads public job-board APIs and feeds. It never applies, sends messages or connects with anyone
-for you. The contact tools open searches in your browser; what you do there is up to you, within each site's
-terms.
-
-## Uninstall
-
-```bash
-gigsur setup --remove                                   # stop background fetches, remove the CLI link
-rm -rf ~/Applications/"Gig Sur.app" "/Applications/Gig Sur.app"
-rm -rf ~/Library/Application\ Support/GigSur            # only if you also want to delete your data
-```
-
-## Development
-
-```
-Sources/GigSurCore   fetching, parsing, fit rating, SQLite store, cover letters (no UI)
-Sources/GigSurApp    SwiftUI app
-Sources/gigsur       CLI
-Tests/                unit tests for the core
-```
-
-- `swift build` builds everything and `scripts/test.sh` runs the tests (plain `swift test` works with full Xcode).
-- `GIGSUR_HOME=/tmp/jh` runs the app or CLI against a separate data folder, so you can test without touching
-  your own data.
-
-Regions are defined in `Region` in `Sources/GigSurCore/Analysis.swift`. Adding a new one means adding its city
-pattern there and its job boards in `Resources/sources.json`. Issues and pull requests are welcome.
-
-## License
-
-[MIT](LICENSE)
+Open source under the [MIT license](LICENSE).
