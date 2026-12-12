@@ -1,0 +1,14 @@
+.build/
+dist/
+.swiftpm/
+*.xcodeproj/
+xcuserdata/
+DerivedData/
+.DS_Store
+# Personal data never belongs in the repo
+*.sqlite*
+config.json
+coverletters.json
+CVs/
+CoverLetters/
+gigsur-applications*.json
